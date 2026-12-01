@@ -15,12 +15,14 @@ public class AutorController : Controller
     }
 
     // GET: AUTORS
+    [Authorize(Roles = "Bibiotekarz,Czytelnik")]
     public async Task<IActionResult> Index()    
     {
         return View(await _context.Autor.ToListAsync());
     }
 
     // GET: AUTORS/Details/5
+    [Authorize(Roles = "Bibiotekarz,Czytelnik")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)

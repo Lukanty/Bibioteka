@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using App.Models;
 using App.Data;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 public class KsiazkaController : Controller
 {
@@ -24,6 +25,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Details/5
+    [Authorize(Roles = "Bibiotekarz,Czytelnik")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -49,9 +51,8 @@ public class KsiazkaController : Controller
     [Authorize(Roles = "Bibiotekarz")]
     public IActionResult Create()
     {
-        //var autorzy = _context.Autor
-        //.ToListAsync();
-        return View();//autorzy -> ewentualnie do tego by przesłać całą listę autorzy
+        ViewData["AutorId"] = new SelectList(_context.Autor, "Id", "Imie");
+        return View();
     }
 
     // POST: KSIAZKAS/Create

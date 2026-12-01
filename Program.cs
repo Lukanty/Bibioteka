@@ -16,6 +16,8 @@ builder.Services.AddDefaultIdentity<AppUser>(options => options.SignIn.RequireCo
     .AddEntityFrameworkStores<ApplicationDbContext>();
 builder.Services.AddControllersWithViews();
 
+//builder.Services.AddRazorPages(options => options.Conventions.Add(new IdentityPagesCovention()));
+
 var app = builder.Build();
 
 

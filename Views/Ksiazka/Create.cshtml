@@ -39,7 +39,7 @@
 
             <div class="form-group">
                 <label asp-for="AutorId" class="control-label"></label>
-                <select asp-for="AutorId" class="form-control" />
+                <select asp-for="AutorId" asp-items="ViewBag.AutorId" class="form-control" />
                 <span asp-validation-for="AutorId" class="text-danger"></span>  
             </div>
 
