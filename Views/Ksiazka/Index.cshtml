@@ -25,9 +25,6 @@
                 @Html.DisplayNameFor(model => model.Jezyk)
             </th>
             <th>
-                @Html.DisplayNameFor(model => model.AutorId)
-            </th>
-            <th>
                 @Html.DisplayNameFor(model => model.Autor)
             </th>
             <th></th>
@@ -49,14 +46,12 @@
                 @Html.DisplayFor(model => item.Jezyk)
             </td>
             <td>
-                @Html.DisplayFor(model => item.AutorId)
+                @Html.DisplayFor(model => item.Autor.Imie)
+                @Html.DisplayFor(model => item.Autor.Nazwisko)
             </td>
             <td>
-                @Html.DisplayFor(model => item.Autor)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.Id">Details</a>
                 <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
             </td>
         </tr>

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using App.Models;
 using App.Data;
+using Microsoft.AspNetCore.Authorization;
 
 public class KsiazkaController : Controller
 {
@@ -16,7 +17,10 @@ public class KsiazkaController : Controller
     // GET: KSIAZKAS
     public async Task<IActionResult> Index()    
     {
-        return View(await _context.Ksiazka.ToListAsync());
+        var ksiazki = await _context.Ksiazka
+        .Include(k => k.Autor)
+        .ToListAsync();
+        return View(ksiazki);
     }
 
     // GET: KSIAZKAS/Details/5
@@ -33,14 +37,21 @@ public class KsiazkaController : Controller
         {
             return NotFound();
         }
+        var ksiazki = await _context.Ksiazka
+        .Include(k => k.Autor)
+        .ToListAsync();
+        
 
         return View(ksiazka);
     }
 
     // GET: KSIAZKAS/Create
+    [Authorize(Roles = "Bibiotekarz")]
     public IActionResult Create()
     {
-        return View();
+        //var autorzy = _context.Autor
+        //.ToListAsync();
+        return View();//autorzy -> ewentualnie do tego by przesłać całą listę autorzy
     }
 
     // POST: KSIAZKAS/Create
@@ -48,6 +59,7 @@ public class KsiazkaController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Create([Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
     {
         if (ModelState.IsValid)
@@ -60,6 +72,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Edit/5
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -72,6 +85,11 @@ public class KsiazkaController : Controller
         {
             return NotFound();
         }
+        var ksiazki = await _context.Ksiazka
+        .Include(k => k.Autor)
+        .ToListAsync();
+        
+
         return View(ksiazka);
     }
 
@@ -80,6 +98,7 @@ public class KsiazkaController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
     {
         if (id != ksiazka.Id)
@@ -111,6 +130,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Delete/5
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -131,6 +151,7 @@ public class KsiazkaController : Controller
     // POST: KSIAZKAS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var ksiazka = await _context.Ksiazka.FindAsync(id);
@@ -148,3 +169,5 @@ public class KsiazkaController : Controller
         return _context.Ksiazka.Any(e => e.Id == id);
     }
 }
+
+

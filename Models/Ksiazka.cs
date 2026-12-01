@@ -19,6 +19,8 @@ public class Ksiazka
     [Required(ErrorMessage = "Podaj język")]
     public string Jezyk {get; set;} = "";
 
-    public int AutorId {get; set;} 
-    public Autor? Autor {get; set;}
+    public int AutorId {get; set;}
+    
+    [Required(ErrorMessage = "Podaj Autora")] 
+    public Autor Autor {get; set;} 
 }

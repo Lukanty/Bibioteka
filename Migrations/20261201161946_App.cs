@@ -196,6 +196,11 @@ namespace App.Migrations
                 });
 
             migrationBuilder.InsertData(
+                table: "AspNetRoles",
+                columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
+                values: new object[] { "b96445b7-beaf-4a8a-bdbc-075bdecae61b", "0d7c1270-9268-40aa-bc00-ee4e88ad7940", "Bibiotekarz", "BIBLIOTEKARZ" });
+
+            migrationBuilder.InsertData(
                 table: "Autor",
                 columns: new[] { "Id", "Imie", "Nazwisko" },
                 values: new object[,]

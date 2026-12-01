@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using App.Models;
 using App.Data;
+using Microsoft.AspNetCore.Authorization;
 
 public class AutorController : Controller
 {
@@ -38,6 +39,7 @@ public class AutorController : Controller
     }
 
     // GET: AUTORS/Create
+    [Authorize(Roles = "Bibiotekarz")]
     public IActionResult Create()
     {
         return View();
@@ -48,6 +50,7 @@ public class AutorController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Create([Bind("Id,Imie,Nazwisko,Ksiazkas")] Autor autor)
     {
         if (ModelState.IsValid)
@@ -60,6 +63,7 @@ public class AutorController : Controller
     }
 
     // GET: AUTORS/Edit/5
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -80,6 +84,7 @@ public class AutorController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Imie,Nazwisko,Ksiazkas")] Autor autor)
     {
         if (id != autor.Id)
@@ -111,6 +116,7 @@ public class AutorController : Controller
     }
 
     // GET: AUTORS/Delete/5
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -131,6 +137,7 @@ public class AutorController : Controller
     // POST: AUTORS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Bibiotekarz")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var autor = await _context.Autor.FindAsync(id);

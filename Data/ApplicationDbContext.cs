@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace App.Data;
 
-public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext<AppUser>(options)
 {
     public DbSet<App.Models.Ksiazka> Ksiazka { get; set; } = default!;
     public DbSet<App.Models.Autor> Autor { get; set; } = default!;
@@ -41,6 +41,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         
         modelBuilder.SeedAutor();
         modelBuilder.SeedKsiazka();
+        modelBuilder.SeedRole();
 
     }
 }
