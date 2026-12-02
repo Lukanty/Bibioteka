@@ -63,12 +63,18 @@ public class KsiazkaController : Controller
     [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> Create([Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
     {
+        if (ksiazka.AutorId > 0 && !await _context.Autor.AnyAsync(a => a.Id == ksiazka.AutorId))
+        {
+            ModelState.AddModelError(nameof(Ksiazka.AutorId), "Wybrany autor nie istnieje.");
+        }
+
         if (ModelState.IsValid)
         {
             _context.Add(ksiazka);
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
+        WyborAutor(ksiazka.AutorId);
         return View(ksiazka);
     }
 
@@ -89,6 +95,8 @@ public class KsiazkaController : Controller
         var ksiazki = await _context.Ksiazka
         .Include(k => k.Autor)
         .ToListAsync();
+
+        WyborAutor(ksiazka.AutorId);
         
 
         return View(ksiazka);
@@ -105,6 +113,10 @@ public class KsiazkaController : Controller
         if (id != ksiazka.Id)
         {
             return NotFound();
+        }
+        if (ksiazka.AutorId > 0 && !await _context.Autor.AnyAsync(a => a.Id == ksiazka.AutorId))
+        {
+            ModelState.AddModelError(nameof(Ksiazka.AutorId), "Wybrany autor nie istnieje.");
         }
 
         if (ModelState.IsValid)
@@ -127,6 +139,7 @@ public class KsiazkaController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
+        WyborAutor(ksiazka.AutorId);
         return View(ksiazka);
     }
 
@@ -163,6 +176,17 @@ public class KsiazkaController : Controller
 
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
+    }
+
+    private void WyborAutor(int? selectedAutorId = null)
+    {
+        var autorzy = _context.Autor
+            .OrderBy(a => a.Nazwisko)
+            .ThenBy(a => a.Imie)
+            .Select(a => new { a.Id, Nazwa = a.Imie + " " + a.Nazwisko })
+            .ToList();
+
+        ViewData["AutorId"] = new SelectList(autorzy, "Id", "Nazwa", selectedAutorId);
     }
 
     private bool KsiazkaExists(int? id)
