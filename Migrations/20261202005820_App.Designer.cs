@@ -11,14 +11,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261201172017_role")]
-    partial class role
+    [Migration("20261202005820_App")]
+    partial class App
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("App.Models.AppUser", b =>
                 {
@@ -1709,7 +1709,7 @@ namespace App.Migrations
                         {
                             Id = "b96445b7-beaf-4a8a-bdbc-075bdecae61b",
                             ConcurrencyStamp = "0d7c1270-9268-40aa-bc00-ee4e88ad7940",
-                            Name = "Bibiotekarz",
+                            Name = "Bibliotekarz",
                             NormalizedName = "BIBLIOTEKARZ"
                         },
                         new

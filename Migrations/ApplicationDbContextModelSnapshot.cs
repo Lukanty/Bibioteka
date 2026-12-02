@@ -15,7 +15,7 @@ namespace App.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "10.0.12");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.15");
 
             modelBuilder.Entity("App.Models.AppUser", b =>
                 {
@@ -1706,7 +1706,7 @@ namespace App.Migrations
                         {
                             Id = "b96445b7-beaf-4a8a-bdbc-075bdecae61b",
                             ConcurrencyStamp = "0d7c1270-9268-40aa-bc00-ee4e88ad7940",
-                            Name = "Bibiotekarz",
+                            Name = "Bibliotekarz",
                             NormalizedName = "BIBLIOTEKARZ"
                         },
                         new

@@ -25,7 +25,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Details/5
-    [Authorize(Roles = "Bibiotekarz,Czytelnik")]
+    [Authorize(Roles = "Bibliotekarz,Czytelnik")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -48,7 +48,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Create
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public IActionResult Create()
     {
         ViewData["AutorId"] = new SelectList(_context.Autor, "Id", "Imie");
@@ -60,7 +60,7 @@ public class KsiazkaController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> Create([Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
     {
         if (ModelState.IsValid)
@@ -73,7 +73,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Edit/5
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -99,7 +99,7 @@ public class KsiazkaController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> Edit(int? id, [Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
     {
         if (id != ksiazka.Id)
@@ -131,7 +131,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Delete/5
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -152,7 +152,7 @@ public class KsiazkaController : Controller
     // POST: KSIAZKAS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    [Authorize(Roles = "Bibiotekarz")]
+    [Authorize(Roles = "Bibliotekarz")]
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var ksiazka = await _context.Ksiazka.FindAsync(id);

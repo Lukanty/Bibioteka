@@ -11,7 +11,7 @@ public static class RoleSeed
         modelBuilder.Entity<IdentityRole>().HasData(new IdentityRole()
         {
             Id = "b96445b7-beaf-4a8a-bdbc-075bdecae61b",
-            Name = "Bibiotekarz",
+            Name = "Bibliotekarz",
             NormalizedName = "BIBLIOTEKARZ",
             ConcurrencyStamp = "0d7c1270-9268-40aa-bc00-ee4e88ad7940"
         });
