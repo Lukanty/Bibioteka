@@ -9,9 +9,11 @@ public class Ksiazka
     [Required(ErrorMessage = "Podaj tytuł")]
     public string Tytul {get; set;} = "";
 
-
-    [Required(ErrorMessage = "Podaj rok wydania")]
+    [Range(1, 2026, ErrorMessage = "Podaj poprawny rok wydania")]
     public int RokWydania {get; set;}
+
+    [Range(1, int.MaxValue, ErrorMessage = "Podaj liczbę stron")]
+    public int LiczbaStron {get; set;}
 
     [Required(ErrorMessage = "Podaj gatunek")]
     public string Gatunek {get; set;} = "";
@@ -22,6 +24,5 @@ public class Ksiazka
     [Range(1, int.MaxValue, ErrorMessage = "Wybierz autora")]
     public int AutorId {get; set;}
     
-    [Required(ErrorMessage = "Podaj Autora")] 
     public Autor? Autor {get; set;} 
 }

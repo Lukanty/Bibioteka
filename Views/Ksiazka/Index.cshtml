@@ -8,7 +8,7 @@
 @if (User.IsInRole("Bibliotekarz"))
 {
     <p>
-        <a asp-action="Create">Create New</a>
+        <a asp-action="Create">Dodaj nową książkę</a>
     </p>
 }
 <table class="table">
@@ -19,6 +19,9 @@
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.RokWydania)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.LiczbaStron)
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Gatunek)
@@ -40,6 +43,9 @@
             </td>
             <td>
                 @Html.DisplayFor(model => item.RokWydania)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.LiczbaStron)
             </td>
             <td>
                 @Html.DisplayFor(model => item.Gatunek)

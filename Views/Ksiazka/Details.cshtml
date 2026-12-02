@@ -4,10 +4,10 @@
     ViewData["Title"] = "Details";
 }
 
-<h1>Details</h1>
+<h1>Szczegóły</h1>
 
 <div>
-    <h4>Ksiazka</h4>
+    <h4>Książki</h4>
     <hr />
     <dl class="row">
         <dt class = "col-sm-2">
@@ -22,6 +22,12 @@
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.RokWydania)
+        </dd>
+    <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.LiczbaStron)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.LiczbaStron)
         </dd>
     </dl>
         <dt class = "col-sm-2">
@@ -38,12 +44,15 @@
             @Html.DisplayFor(model => model.Jezyk)
         </dd>
     </dl>
+    @if (User.IsInRole("Bibliotekarz") == true)
+    {
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.AutorId)
         </dt>
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.AutorId)
         </dd>
+    }
     </dl>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Autor)

@@ -301,6 +301,9 @@ namespace App.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("LiczbaStron")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("RokWydania")
                         .HasColumnType("INTEGER");
 
@@ -321,6 +324,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "polski",
+                            LiczbaStron = 320,
                             RokWydania = 2024,
                             Tytul = "Demon z samotnej wyspy"
                         },
@@ -330,6 +334,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 320,
                             RokWydania = 2022,
                             Tytul = "The Demon of the Lonely Isle"
                         },
@@ -339,6 +344,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 272,
                             RokWydania = 2024,
                             Tytul = "Gold Mask"
                         },
@@ -348,6 +354,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 176,
                             RokWydania = 2023,
                             Tytul = "The Black Lizard"
                         },
@@ -357,6 +364,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 112,
                             RokWydania = 2023,
                             Tytul = "Beast in the Shadows"
                         },
@@ -366,6 +374,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "polski",
+                            LiczbaStron = 192,
                             RokWydania = 2019,
                             Tytul = "Gąsienica"
                         },
@@ -375,6 +384,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 2019,
                             Tytul = "The Caterpillar"
                         },
@@ -384,6 +394,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "angielski",
+                            LiczbaStron = 100,
                             RokWydania = 2015,
                             Tytul = "Moju: The Blind Beast"
                         },
@@ -393,6 +404,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 2012,
                             Tytul = "Japanese Tales of Mystery and Imagination"
                         },
@@ -402,6 +414,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 177,
                             RokWydania = 2012,
                             Tytul = "The Fiend with Twenty Faces"
                         },
@@ -411,6 +424,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "angielski",
+                            LiczbaStron = 222,
                             RokWydania = 1962,
                             Tytul = "Japanese Tales of Mystery & Imagination"
                         },
@@ -420,6 +434,7 @@ namespace App.Migrations
                             AutorId = 1,
                             Gatunek = "Horror",
                             Jezyk = "angielski",
+                            LiczbaStron = 232,
                             RokWydania = 2019,
                             Tytul = "The Human Chair"
                         },
@@ -429,6 +444,7 @@ namespace App.Migrations
                             AutorId = 2,
                             Gatunek = "Poezja",
                             Jezyk = "polski",
+                            LiczbaStron = 182,
                             RokWydania = 2025,
                             Tytul = "Splątane włosy"
                         },
@@ -438,6 +454,7 @@ namespace App.Migrations
                             AutorId = 2,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 160,
                             RokWydania = 1997,
                             Tytul = "River of Stars"
                         },
@@ -447,6 +464,7 @@ namespace App.Migrations
                             AutorId = 2,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 165,
                             RokWydania = 2020,
                             Tytul = "Tangled Hair"
                         },
@@ -456,6 +474,7 @@ namespace App.Migrations
                             AutorId = 2,
                             Gatunek = "Literatura faktu",
                             Jezyk = "angielski",
+                            LiczbaStron = 128,
                             RokWydania = 2001,
                             Tytul = "Travels in Manchuria and Mongolia"
                         },
@@ -465,6 +484,7 @@ namespace App.Migrations
                             AutorId = 2,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 16,
                             RokWydania = 1986,
                             Tytul = "Night Fading to Pale Rose"
                         },
@@ -474,6 +494,7 @@ namespace App.Migrations
                             AutorId = 3,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 122,
                             RokWydania = 1993,
                             Tytul = "The Poems of Nakahara Chuuya"
                         },
@@ -483,6 +504,7 @@ namespace App.Migrations
                             AutorId = 3,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 77,
                             RokWydania = 2002,
                             Tytul = "Poems of the goat"
                         },
@@ -492,6 +514,7 @@ namespace App.Migrations
                             AutorId = 3,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 179,
                             RokWydania = 2025,
                             Tytul = "Songs of Bygone Days"
                         },
@@ -501,6 +524,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 360,
                             RokWydania = 2019,
                             Tytul = "Koła zębate. Wybór opowiadań"
                         },
@@ -510,6 +534,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 64,
                             RokWydania = 2015,
                             Tytul = "The Life of a Stupid Man"
                         },
@@ -519,6 +544,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 164,
                             RokWydania = 2015,
                             Tytul = "Życie szaleńca i inne opowiadaia"
                         },
@@ -528,6 +554,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 107,
                             RokWydania = 2012,
                             Tytul = "3 Strange Tales"
                         },
@@ -537,6 +564,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 268,
                             RokWydania = 2009,
                             Tytul = "Rashomon and Seventeen Other Stories"
                         },
@@ -546,6 +574,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 1981,
                             Tytul = "Japanese Short Stories"
                         },
@@ -555,6 +584,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 98,
                             RokWydania = 1963,
                             Tytul = "Kappy"
                         },
@@ -564,6 +594,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 96,
                             RokWydania = 2023,
                             Tytul = "Kappa"
                         },
@@ -573,6 +604,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 2022,
                             Tytul = "Hell Screen"
                         },
@@ -582,6 +614,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 208,
                             RokWydania = 2023,
                             Tytul = "Murder in the Age of Enlightenment: Essential Stories"
                         },
@@ -591,6 +624,7 @@ namespace App.Migrations
                             AutorId = 4,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 128,
                             RokWydania = 2018,
                             Tytul = "Rashomon and Other Stories"
                         },
@@ -600,6 +634,7 @@ namespace App.Migrations
                             AutorId = 5,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 151,
                             RokWydania = 1983,
                             Tytul = "River mist and other stories"
                         },
@@ -609,6 +644,7 @@ namespace App.Migrations
                             AutorId = 6,
                             Gatunek = "Fikcja historyczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 182,
                             RokWydania = 2011,
                             Tytul = "The Moon Over the Mountain, and Other Stories"
                         },
@@ -618,6 +654,7 @@ namespace App.Migrations
                             AutorId = 6,
                             Gatunek = "Fikcja historyczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 162,
                             RokWydania = 1965,
                             Tytul = "Light, Wind and Dreams"
                         },
@@ -627,6 +664,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Esej",
                             Jezyk = "polski",
+                            LiczbaStron = 75,
                             RokWydania = 2025,
                             Tytul = "Pochwała cienia"
                         },
@@ -636,6 +674,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Esej",
                             Jezyk = "angielski",
+                            LiczbaStron = 61,
                             RokWydania = 2017,
                             Tytul = "In Praise of Shadows"
                         },
@@ -645,6 +684,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 270,
                             RokWydania = 2019,
                             Tytul = "Miłość głupca"
                         },
@@ -654,6 +694,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 237,
                             RokWydania = 2001,
                             Tytul = "Naomi"
                         },
@@ -663,6 +704,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 2023,
                             Tytul = "The Siren’s Lament"
                         },
@@ -672,6 +714,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 1994,
                             Tytul = "Quicksand"
                         },
@@ -681,6 +724,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 160,
                             RokWydania = 2022,
                             Tytul = "Longing and Other Stories"
                         },
@@ -690,6 +734,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 199,
                             RokWydania = 2018,
                             Tytul = "Dziennik szalonego starca"
                         },
@@ -699,6 +744,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 2000,
                             Tytul = "Diary of a Mad Old Man"
                         },
@@ -708,6 +754,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 238,
                             RokWydania = 2018,
                             Tytul = "In Black and White: A Novel"
                         },
@@ -717,6 +764,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Powieść historyczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 176,
                             RokWydania = 2019,
                             Tytul = "The Maids"
                         },
@@ -726,6 +774,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 96,
                             RokWydania = 2019,
                             Tytul = "Devils in Daylight"
                         },
@@ -735,6 +784,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 160,
                             RokWydania = 2001,
                             Tytul = "Some Prefer Nettles"
                         },
@@ -744,6 +794,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 175,
                             RokWydania = 2020,
                             Tytul = "Klucz"
                         },
@@ -753,6 +804,7 @@ namespace App.Migrations
                             AutorId = 7,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 160,
                             RokWydania = 2000,
                             Tytul = "The Key"
                         },
@@ -762,6 +814,7 @@ namespace App.Migrations
                             AutorId = 8,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 88,
                             RokWydania = 2021,
                             Tytul = "W lesie pod wiśniami w pełnym rozkwicie"
                         },
@@ -771,6 +824,7 @@ namespace App.Migrations
                             AutorId = 8,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 250,
                             RokWydania = 2022,
                             Tytul = "The Nonserial Murders"
                         },
@@ -780,6 +834,7 @@ namespace App.Migrations
                             AutorId = 8,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 255,
                             RokWydania = 2019,
                             Tytul = "Short Stories And Novellas of Ango Sakaguchi"
                         },
@@ -789,6 +844,7 @@ namespace App.Migrations
                             AutorId = 9,
                             Gatunek = "Literatura faktu",
                             Jezyk = "polski",
+                            LiczbaStron = 159,
                             RokWydania = 2020,
                             Tytul = "Pełne opisanie krajów świata"
                         },
@@ -798,6 +854,7 @@ namespace App.Migrations
                             AutorId = 9,
                             Gatunek = "Literatura faktu",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 2013,
                             Tytul = "An Encouragement of Learning"
                         },
@@ -807,6 +864,7 @@ namespace App.Migrations
                             AutorId = 9,
                             Gatunek = "Filozofia społeczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 278,
                             RokWydania = 2009,
                             Tytul = "An Outline of a Theory of Civilization"
                         },
@@ -816,6 +874,7 @@ namespace App.Migrations
                             AutorId = 10,
                             Gatunek = "Literatura piękna",
                             Jezyk = "japoński",
+                            LiczbaStron = 20,
                             RokWydania = 2012,
                             Tytul = "Yoei"
                         },
@@ -825,6 +884,7 @@ namespace App.Migrations
                             AutorId = 11,
                             Gatunek = "Esej",
                             Jezyk = "polski",
+                            LiczbaStron = 272,
                             RokWydania = 2025,
                             Tytul = "Drzewa"
                         },
@@ -834,6 +894,7 @@ namespace App.Migrations
                             AutorId = 11,
                             Gatunek = "Esej",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 2026,
                             Tytul = "Tree"
                         },
@@ -843,6 +904,7 @@ namespace App.Migrations
                             AutorId = 11,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 260,
                             RokWydania = 1993,
                             Tytul = "Flowing"
                         },
@@ -852,6 +914,7 @@ namespace App.Migrations
                             AutorId = 12,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 2015,
                             Tytul = "The Decagon House Murders"
                         },
@@ -861,6 +924,7 @@ namespace App.Migrations
                             AutorId = 12,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 253,
                             RokWydania = 2023,
                             Tytul = "The Mill House Murders"
                         },
@@ -870,6 +934,7 @@ namespace App.Migrations
                             AutorId = 12,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 272,
                             RokWydania = 2024,
                             Tytul = "The Labyrinth House Murders"
                         },
@@ -879,6 +944,7 @@ namespace App.Migrations
                             AutorId = 12,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 416,
                             RokWydania = 2025,
                             Tytul = "The Clock House Murders"
                         },
@@ -888,6 +954,7 @@ namespace App.Migrations
                             AutorId = 13,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 236,
                             RokWydania = 2015,
                             Tytul = "Na rozstaju. Wybór opowiadań"
                         },
@@ -897,6 +964,7 @@ namespace App.Migrations
                             AutorId = 13,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 208,
                             RokWydania = 2026,
                             Tytul = "Troubled Waters"
                         },
@@ -906,6 +974,7 @@ namespace App.Migrations
                             AutorId = 13,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 314,
                             RokWydania = 2025,
                             Tytul = "The Thirteenth Night"
                         },
@@ -915,6 +984,7 @@ namespace App.Migrations
                             AutorId = 13,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 20,
                             RokWydania = 2023,
                             Tytul = "On the Last Day of the Year"
                         },
@@ -924,6 +994,7 @@ namespace App.Migrations
                             AutorId = 13,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 355,
                             RokWydania = 1992,
                             Tytul = "In The Shade of Spring Leaves"
                         },
@@ -933,6 +1004,7 @@ namespace App.Migrations
                             AutorId = 14,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 126,
                             RokWydania = 2023,
                             Tytul = "Futon"
                         },
@@ -942,6 +1014,7 @@ namespace App.Migrations
                             AutorId = 14,
                             Gatunek = "Autobiografia",
                             Jezyk = "angielski",
+                            LiczbaStron = 292,
                             RokWydania = 1987,
                             Tytul = "Literary Life in Tōkyō 1885-1915"
                         },
@@ -951,6 +1024,7 @@ namespace App.Migrations
                             AutorId = 14,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 210,
                             RokWydania = 1984,
                             Tytul = "Country teacher"
                         },
@@ -960,6 +1034,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 273,
                             RokWydania = 1997,
                             Tytul = "Once And Forever: The Tales of Kenji Miyazawa"
                         },
@@ -969,6 +1044,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 184,
                             RokWydania = 2022,
                             Tytul = "Night Train to the Stars"
                         },
@@ -978,6 +1054,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "japoński",
+                            LiczbaStron = 50,
                             RokWydania = 2008,
                             Tytul = "Kaze no Matasaburō"
                         },
@@ -987,6 +1064,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 128,
                             RokWydania = 2008,
                             Tytul = "Strong In the Rain"
                         },
@@ -996,6 +1074,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "polski",
+                            LiczbaStron = 148,
                             RokWydania = 2020,
                             Tytul = "Noc na kolei galaktycznej i inne baśnie"
                         },
@@ -1005,6 +1084,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "polski",
+                            LiczbaStron = 198,
                             RokWydania = 2024,
                             Tytul = "Wieczór festiwalu i inne baśnie"
                         },
@@ -1014,6 +1094,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "polski",
+                            LiczbaStron = 20,
                             RokWydania = 2017,
                             Tytul = "Jadłodajnia o licznych zleceniach"
                         },
@@ -1023,6 +1104,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 46,
                             RokWydania = 2010,
                             Tytul = "The Restaurant of Many Orders"
                         },
@@ -1032,6 +1114,7 @@ namespace App.Migrations
                             AutorId = 15,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 173,
                             RokWydania = 1991,
                             Tytul = "Night of the Milky Way Railway"
                         },
@@ -1041,6 +1124,7 @@ namespace App.Migrations
                             AutorId = 16,
                             Gatunek = "Literatura piękna",
                             Jezyk = "japoński",
+                            LiczbaStron = 18,
                             RokWydania = 2010,
                             Tytul = "Gekashitsu"
                         },
@@ -1050,6 +1134,7 @@ namespace App.Migrations
                             AutorId = 16,
                             Gatunek = "Literatura piękna",
                             Jezyk = "japoński",
+                            LiczbaStron = 336,
                             RokWydania = 2012,
                             Tytul = "Onna Keizu"
                         },
@@ -1059,6 +1144,7 @@ namespace App.Migrations
                             AutorId = 16,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 64,
                             RokWydania = 2023,
                             Tytul = "The Surgery Room: Maidens Bookshelf"
                         },
@@ -1068,6 +1154,7 @@ namespace App.Migrations
                             AutorId = 16,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 202,
                             RokWydania = 1996,
                             Tytul = "Japanese gothic tales"
                         },
@@ -1077,6 +1164,7 @@ namespace App.Migrations
                             AutorId = 17,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 504,
                             RokWydania = 2019,
                             Tytul = "Dogra Magra"
                         },
@@ -1086,6 +1174,7 @@ namespace App.Migrations
                             AutorId = 17,
                             Gatunek = "Kryminał",
                             Jezyk = "polski",
+                            LiczbaStron = 96,
                             RokWydania = 2021,
                             Tytul = "Piekło w butelkach"
                         },
@@ -1095,6 +1184,7 @@ namespace App.Migrations
                             AutorId = 18,
                             Gatunek = "Powieść",
                             Jezyk = "angielski",
+                            LiczbaStron = 382,
                             RokWydania = 2010,
                             Tytul = "The Gold Demon Volume 1-2"
                         },
@@ -1104,6 +1194,7 @@ namespace App.Migrations
                             AutorId = 18,
                             Gatunek = "Powieść",
                             Jezyk = "angielski",
+                            LiczbaStron = 246,
                             RokWydania = 2016,
                             Tytul = "The Gold Demon Volume 3"
                         },
@@ -1113,6 +1204,7 @@ namespace App.Migrations
                             AutorId = 19,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 464,
                             RokWydania = 2001,
                             Tytul = "Of Dawn, Of Dusk: The Poetry of Tachihara Michizo"
                         },
@@ -1122,6 +1214,7 @@ namespace App.Migrations
                             AutorId = 20,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 384,
                             RokWydania = 2021,
                             Tytul = "Lonely Castle in the Mirror"
                         },
@@ -1131,6 +1224,7 @@ namespace App.Migrations
                             AutorId = 20,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 256,
                             RokWydania = 2025,
                             Tytul = "Lost Souls Meet Under a Full Moon"
                         },
@@ -1140,6 +1234,7 @@ namespace App.Migrations
                             AutorId = 20,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 224,
                             RokWydania = 2026,
                             Tytul = "How to Hold Someone In Your Heart"
                         },
@@ -1149,6 +1244,7 @@ namespace App.Migrations
                             AutorId = 20,
                             Gatunek = "Fantasy",
                             Jezyk = "polski",
+                            LiczbaStron = 448,
                             RokWydania = 2025,
                             Tytul = "Zamek po drugiej stronie lustra"
                         },
@@ -1158,6 +1254,7 @@ namespace App.Migrations
                             AutorId = 21,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 96,
                             RokWydania = 2020,
                             Tytul = "Cytryna"
                         },
@@ -1167,6 +1264,7 @@ namespace App.Migrations
                             AutorId = 21,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 96,
                             RokWydania = 2024,
                             Tytul = "Lemon"
                         },
@@ -1176,6 +1274,7 @@ namespace App.Migrations
                             AutorId = 21,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 10,
                             RokWydania = 2021,
                             Tytul = "The Ascension of K, or Ks Drowning"
                         },
@@ -1185,6 +1284,7 @@ namespace App.Migrations
                             AutorId = 21,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 55,
                             RokWydania = 2020,
                             Tytul = "Scroll of Darkness"
                         },
@@ -1194,6 +1294,7 @@ namespace App.Migrations
                             AutorId = 21,
                             Gatunek = "Poezja",
                             Jezyk = "angielski",
+                            LiczbaStron = 138,
                             RokWydania = 2023,
                             Tytul = "Under the Cherry Blossoms"
                         },
@@ -1203,6 +1304,7 @@ namespace App.Migrations
                             AutorId = 22,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 536,
                             RokWydania = 2018,
                             Tytul = "Black Death Hall Murders"
                         },
@@ -1212,6 +1314,7 @@ namespace App.Migrations
                             AutorId = 22,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 358,
                             RokWydania = 2020,
                             Tytul = "Perfect Crime"
                         },
@@ -1221,6 +1324,7 @@ namespace App.Migrations
                             AutorId = 22,
                             Gatunek = "Kryminał",
                             Jezyk = "angielski",
+                            LiczbaStron = 1297,
                             RokWydania = 2015,
                             Tytul = "Mushitaro Oguri Complete works"
                         },
@@ -1230,6 +1334,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 284,
                             RokWydania = 2022,
                             Tytul = "Sedno rzeczy"
                         },
@@ -1239,6 +1344,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 238,
                             RokWydania = 2010,
                             Tytul = "Kokoro"
                         },
@@ -1248,6 +1354,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 206,
                             RokWydania = 2020,
                             Tytul = "Miniatury na wiosenne dni"
                         },
@@ -1257,6 +1364,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 132,
                             RokWydania = 2024,
                             Tytul = "Long Days Short Works"
                         },
@@ -1266,6 +1374,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 152,
                             RokWydania = 2008,
                             Tytul = "Kusamakura"
                         },
@@ -1275,6 +1384,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 143,
                             RokWydania = 2012,
                             Tytul = "Botchan"
                         },
@@ -1284,6 +1394,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 235,
                             RokWydania = 2009,
                             Tytul = "Sanshirō"
                         },
@@ -1293,6 +1404,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 96,
                             RokWydania = 2015,
                             Tytul = "Ten Nights Dreaming: And The Cat’s Grave"
                         },
@@ -1302,6 +1414,7 @@ namespace App.Migrations
                             AutorId = 23,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 656,
                             RokWydania = 2011,
                             Tytul = "I Am a Cat Volume 1-3"
                         },
@@ -1311,6 +1424,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 394,
                             RokWydania = 2024,
                             Tytul = "Norwegian Wood"
                         },
@@ -1320,6 +1434,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 472,
                             RokWydania = 2024,
                             Tytul = "Norwegian Wood"
                         },
@@ -1329,6 +1444,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 624,
                             RokWydania = 2019,
                             Tytul = "Kafka nad morzem"
                         },
@@ -1338,6 +1454,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 467,
                             RokWydania = 2006,
                             Tytul = "Kafka on the Shore"
                         },
@@ -1347,6 +1464,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 626,
                             RokWydania = 2010,
                             Tytul = "Kronika ptaka nakręcacza"
                         },
@@ -1356,6 +1474,7 @@ namespace App.Migrations
                             AutorId = 24,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 609,
                             RokWydania = 1999,
                             Tytul = "The Wind-Up Bird Chronicle"
                         },
@@ -1365,6 +1484,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 96,
                             RokWydania = 2022,
                             Tytul = "Zarządca Sanshō"
                         },
@@ -1374,6 +1494,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 153,
                             RokWydania = 1997,
                             Tytul = "Vita Sexualis"
                         },
@@ -1383,6 +1504,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 59,
                             RokWydania = 2012,
                             Tytul = "takasebune"
                         },
@@ -1392,6 +1514,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 31,
                             RokWydania = 2010,
                             Tytul = "The Dancing Girl"
                         },
@@ -1401,6 +1524,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 119,
                             RokWydania = 2000,
                             Tytul = "The Wild Geese"
                         },
@@ -1410,6 +1534,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 220,
                             RokWydania = 2021,
                             Tytul = "Dzika gęś"
                         },
@@ -1419,6 +1544,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 71,
                             RokWydania = 2024,
                             Tytul = "The Abe Family"
                         },
@@ -1428,6 +1554,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 371,
                             RokWydania = 2022,
                             Tytul = "Shibue Chusai"
                         },
@@ -1437,6 +1564,7 @@ namespace App.Migrations
                             AutorId = 25,
                             Gatunek = "Fikcja",
                             Jezyk = "angielski",
+                            LiczbaStron = 418,
                             RokWydania = 2004,
                             Tytul = "Seinen"
                         },
@@ -1446,6 +1574,7 @@ namespace App.Migrations
                             AutorId = 26,
                             Gatunek = "Literatura piękna",
                             Jezyk = "japoński",
+                            LiczbaStron = 88,
                             RokWydania = 2012,
                             Tytul = "Imado shinju"
                         },
@@ -1455,6 +1584,7 @@ namespace App.Migrations
                             AutorId = 26,
                             Gatunek = "Literatura piękna",
                             Jezyk = "japoński",
+                            LiczbaStron = 10,
                             RokWydania = 2012,
                             Tytul = "Purattofomu"
                         },
@@ -1464,6 +1594,7 @@ namespace App.Migrations
                             AutorId = 27,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 187,
                             RokWydania = 2024,
                             Tytul = "Takaokas Travels"
                         },
@@ -1473,6 +1604,7 @@ namespace App.Migrations
                             AutorId = 28,
                             Gatunek = "Literatura polityczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 109,
                             RokWydania = 2020,
                             Tytul = "Plum Blossoms in the Snow"
                         },
@@ -1482,6 +1614,7 @@ namespace App.Migrations
                             AutorId = 28,
                             Gatunek = "Literatura polityczna",
                             Jezyk = "angielski",
+                            LiczbaStron = 200,
                             RokWydania = 2024,
                             Tytul = "Songbirds Among Flowers"
                         },
@@ -1491,6 +1624,7 @@ namespace App.Migrations
                             AutorId = 29,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 83,
                             RokWydania = 2021,
                             Tytul = "Wiwat małżeństwo"
                         },
@@ -1500,6 +1634,7 @@ namespace App.Migrations
                             AutorId = 29,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 192,
                             RokWydania = 1997,
                             Tytul = "Hurray For Marriage"
                         },
@@ -1509,6 +1644,7 @@ namespace App.Migrations
                             AutorId = 29,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 188,
                             RokWydania = 1994,
                             Tytul = "Stories of Osaka Life"
                         },
@@ -1518,6 +1654,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 132,
                             RokWydania = 2020,
                             Tytul = "Zatracenie"
                         },
@@ -1527,6 +1664,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 208,
                             RokWydania = 2019,
                             Tytul = "No Longer Human"
                         },
@@ -1536,6 +1674,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 150,
                             RokWydania = 2019,
                             Tytul = "Zmierzch"
                         },
@@ -1545,6 +1684,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 175,
                             RokWydania = 1968,
                             Tytul = "The Setting Sun"
                         },
@@ -1554,6 +1694,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 130,
                             RokWydania = 2019,
                             Tytul = "Uczennica"
                         },
@@ -1563,6 +1704,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 104,
                             RokWydania = 2012,
                             Tytul = "Schoolgirl"
                         },
@@ -1572,6 +1714,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 225,
                             RokWydania = 2024,
                             Tytul = "Powrót do Tsugaru"
                         },
@@ -1581,6 +1724,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 189,
                             RokWydania = 1988,
                             Tytul = "Return to Tsugaru"
                         },
@@ -1590,6 +1734,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 96,
                             RokWydania = 2023,
                             Tytul = "The Flowers of Buffoonery"
                         },
@@ -1599,6 +1744,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 284,
                             RokWydania = 2022,
                             Tytul = "Liście"
                         },
@@ -1608,6 +1754,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 294,
                             RokWydania = 2000,
                             Tytul = "Leaves"
                         },
@@ -1617,6 +1764,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 252,
                             RokWydania = 2020,
                             Tytul = "Owoce wiśni"
                         },
@@ -1626,6 +1774,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 16,
                             RokWydania = 2017,
                             Tytul = "The Story of a Pet Dog"
                         },
@@ -1635,6 +1784,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Fantasy",
                             Jezyk = "angielski",
+                            LiczbaStron = 218,
                             RokWydania = 2012,
                             Tytul = "Blue Bamboo: Tales by Dazai Osamu"
                         },
@@ -1644,6 +1794,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 27,
                             RokWydania = 2015,
                             Tytul = "Goodbye"
                         },
@@ -1653,6 +1804,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 285,
                             RokWydania = 2020,
                             Tytul = "Goodbye i wybrane opowiadania"
                         },
@@ -1662,6 +1814,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "polski",
+                            LiczbaStron = 168,
                             RokWydania = 2019,
                             Tytul = "Otogizōshi. Księga japońskich opowieści"
                         },
@@ -1671,6 +1824,7 @@ namespace App.Migrations
                             AutorId = 30,
                             Gatunek = "Literatura piękna",
                             Jezyk = "angielski",
+                            LiczbaStron = 79,
                             RokWydania = 2017,
                             Tytul = "Run, Melos"
                         });

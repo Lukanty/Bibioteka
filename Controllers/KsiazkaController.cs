@@ -14,6 +14,7 @@ public class KsiazkaController : Controller
     {
         _context = context;
     }
+    
 
     // GET: KSIAZKAS
     public async Task<IActionResult> Index()    
@@ -25,7 +26,6 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Details/5
-    [Authorize(Roles = "Bibliotekarz,Czytelnik")]
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -34,15 +34,12 @@ public class KsiazkaController : Controller
         }
 
         var ksiazka = await _context.Ksiazka
+            .Include(k => k.Autor)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (ksiazka == null)
         {
             return NotFound();
         }
-        var ksiazki = await _context.Ksiazka
-        .Include(k => k.Autor)
-        .ToListAsync();
-        
 
         return View(ksiazka);
     }
@@ -51,7 +48,7 @@ public class KsiazkaController : Controller
     [Authorize(Roles = "Bibliotekarz")]
     public IActionResult Create()
     {
-        ViewData["AutorId"] = new SelectList(_context.Autor, "Id", "Imie");
+        PopulateAutors();
         return View();
     }
 
@@ -61,7 +58,7 @@ public class KsiazkaController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Bibliotekarz")]
-    public async Task<IActionResult> Create([Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
+    public async Task<IActionResult> Create([Bind("Id,Tytul,RokWydania,LiczbaStron,Gatunek,Jezyk,AutorId")] Ksiazka ksiazka)
     {
         if (ksiazka.AutorId > 0 && !await _context.Autor.AnyAsync(a => a.Id == ksiazka.AutorId))
         {
@@ -74,7 +71,7 @@ public class KsiazkaController : Controller
             await _context.SaveChangesAsync();
             return RedirectToAction(nameof(Index));
         }
-        WyborAutor(ksiazka.AutorId);
+        PopulateAutors(ksiazka.AutorId);
         return View(ksiazka);
     }
 
@@ -92,12 +89,7 @@ public class KsiazkaController : Controller
         {
             return NotFound();
         }
-        var ksiazki = await _context.Ksiazka
-        .Include(k => k.Autor)
-        .ToListAsync();
-
-        WyborAutor(ksiazka.AutorId);
-        
+        PopulateAutors(ksiazka.AutorId);
 
         return View(ksiazka);
     }
@@ -108,12 +100,13 @@ public class KsiazkaController : Controller
     [HttpPost]
     [ValidateAntiForgeryToken]
     [Authorize(Roles = "Bibliotekarz")]
-    public async Task<IActionResult> Edit(int? id, [Bind("Id,Tytul,RokWydania,Gatunek,Jezyk,AutorId,Autor")] Ksiazka ksiazka)
+    public async Task<IActionResult> Edit(int? id, [Bind("Id,Tytul,RokWydania,LiczbaStron,Gatunek,Jezyk,AutorId")] Ksiazka ksiazka)
     {
         if (id != ksiazka.Id)
         {
             return NotFound();
         }
+
         if (ksiazka.AutorId > 0 && !await _context.Autor.AnyAsync(a => a.Id == ksiazka.AutorId))
         {
             ModelState.AddModelError(nameof(Ksiazka.AutorId), "Wybrany autor nie istnieje.");
@@ -139,7 +132,7 @@ public class KsiazkaController : Controller
             }
             return RedirectToAction(nameof(Index));
         }
-        WyborAutor(ksiazka.AutorId);
+        PopulateAutors(ksiazka.AutorId);
         return View(ksiazka);
     }
 
@@ -153,6 +146,7 @@ public class KsiazkaController : Controller
         }
 
         var ksiazka = await _context.Ksiazka
+            .Include(k => k.Autor)
             .FirstOrDefaultAsync(m => m.Id == id);
         if (ksiazka == null)
         {
@@ -178,7 +172,7 @@ public class KsiazkaController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private void WyborAutor(int? selectedAutorId = null)
+    private void PopulateAutors(int? selectedAutorId = null)
     {
         var autorzy = _context.Autor
             .OrderBy(a => a.Nazwisko)
@@ -193,6 +187,8 @@ public class KsiazkaController : Controller
     {
         return _context.Ksiazka.Any(e => e.Id == id);
     }
+
+    
 }
 
 

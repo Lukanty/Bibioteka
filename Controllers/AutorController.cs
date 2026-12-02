@@ -143,11 +143,18 @@ public class AutorController : Controller
     public async Task<IActionResult> DeleteConfirmed(int? id)
     {
         var autor = await _context.Autor.FindAsync(id);
-        if (autor != null)
+        if (autor == null)
         {
-            _context.Autor.Remove(autor);
+            return NotFound();
         }
-
+        if (await _context.Ksiazka.AnyAsync(k => k.AutorId == autor.Id))
+        {
+            ModelState.AddModelError(string.Empty,
+                "Nie można usunąć autora, który ma przypisane książki. Najpierw usuń jego książki lub przypisz je do innego autora.");
+            return View("Delete", autor);
+        }
+        
+        _context.Autor.Remove(autor);
         await _context.SaveChangesAsync();
         return RedirectToAction(nameof(Index));
     }

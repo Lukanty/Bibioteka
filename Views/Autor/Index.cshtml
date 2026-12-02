@@ -4,11 +4,11 @@
     ViewData["Title"] = "Index";
 }
 
-<h1>Index</h1>
+<h1>Lista Autorów</h1>
 @if (User.IsInRole("Bibliotekarz"))
 {
     <p>
-        <a asp-action="Create">Create New</a>
+        <a asp-action="Create">Dodaj nowego Autora</a>
     </p>
 }
 <table class="table">
