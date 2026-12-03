@@ -25,4 +25,15 @@ public class Ksiazka
     public int AutorId {get; set;}
     
     public Autor? Autor {get; set;} 
+    public ICollection<Egzemplarz> Egzemplarze { get; set; }
+        = new List<Egzemplarz>();
+    public int IloscEgzemplarzy => Egzemplarze?.Count ?? 0;
+
+    public int DostepneEgzemplarze =>
+        Egzemplarze?.Count(e =>
+            !e.Wypozyczenia.Any(w => w.DataZwrotu == null)) ?? 0;
+
+    public bool CzyDostepna => DostepneEgzemplarze > 0;
+
+
 }

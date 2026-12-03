@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace App.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20261202225723_LiczbaStron")]
-    partial class LiczbaStron
+    [Migration("20261203011639_App")]
+    partial class App
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -1833,6 +1833,36 @@ namespace App.Migrations
                         });
                 });
 
+            modelBuilder.Entity("App.Models.Wypozyczenia", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("DataWypozyczenia")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DataZwrotu")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("KsiazkaId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("KsiazkaId")
+                        .IsUnique()
+                        .HasFilter("\"DataZwrotu\" IS NULL");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Wypozyczenia");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
                 {
                     b.Property<string>("Id")
@@ -1986,10 +2016,29 @@ namespace App.Migrations
                     b.HasOne("App.Models.Autor", "Autor")
                         .WithMany("Ksiazkas")
                         .HasForeignKey("AutorId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Autor");
+                });
+
+            modelBuilder.Entity("App.Models.Wypozyczenia", b =>
+                {
+                    b.HasOne("App.Models.Ksiazka", "Ksiazka")
+                        .WithMany("Wypozyczenia")
+                        .HasForeignKey("KsiazkaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("App.Models.AppUser", "User")
+                        .WithMany("Wypozyczenia")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Ksiazka");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
@@ -2043,9 +2092,19 @@ namespace App.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("App.Models.AppUser", b =>
+                {
+                    b.Navigation("Wypozyczenia");
+                });
+
             modelBuilder.Entity("App.Models.Autor", b =>
                 {
                     b.Navigation("Ksiazkas");
+                });
+
+            modelBuilder.Entity("App.Models.Ksiazka", b =>
+                {
+                    b.Navigation("Wypozyczenia");
                 });
 #pragma warning restore 612, 618
         }

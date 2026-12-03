@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using App.Data;
 using App.Models;
+using App.Data.Seed;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -20,6 +21,22 @@ builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
 
+using (var zakres = app.Services.CreateScope())
+{
+    var services = zakres.ServiceProvider;
+
+    var userManager = services.GetRequiredService<UserManager<AppUser>>();
+    var roleManager = services.GetRequiredService<RoleManager<IdentityRole>>();
+
+    await UzytkownikSeed.SeedRolesAndLibrarian(userManager, roleManager);
+}
+
+using (var zakres = app.Services.CreateScope())
+{
+    var context = zakres.ServiceProvider.GetRequiredService<ApplicationDbContext>();
+
+    await EgzemplarzSeed.SeedEgzemplarz(context);  
+}
 
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())

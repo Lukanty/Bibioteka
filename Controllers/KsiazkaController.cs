@@ -26,6 +26,7 @@ public class KsiazkaController : Controller
     }
 
     // GET: KSIAZKAS/Details/5
+    // GET: KSIAZKAS/Details/5
     public async Task<IActionResult> Details(int? id)
     {
         if (id == null)
@@ -35,7 +36,10 @@ public class KsiazkaController : Controller
 
         var ksiazka = await _context.Ksiazka
             .Include(k => k.Autor)
+            .Include(k => k.Egzemplarze)
+                .ThenInclude(e => e.Wypozyczenia)
             .FirstOrDefaultAsync(m => m.Id == id);
+
         if (ksiazka == null)
         {
             return NotFound();
